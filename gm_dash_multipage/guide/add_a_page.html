@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add a page | GM reporting</title><style>*{box-sizing:border-box}html{scroll-padding-top:9rem}body{margin:0;background:#f5f8f7;color:#21382f;font:16px/1.6 system-ui,sans-serif}header{position:sticky;top:0;background:#123e35;color:white;z-index:1}header>div,main{width:80%;margin:auto}header>div{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:.65rem 0}header a{color:white}header select{max-width:100%}main{padding:2rem 0 5rem}h1,h2,h3{line-height:1.2}h1{font-size:2.3rem}section{background:white;padding:clamp(.8rem,2vw,2rem);margin:1rem 0;border:1px solid #cfddd6;border-radius:8px}pre{padding:.8rem;overflow:auto;background:#edf4f1;white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}details{padding:.6rem;border-top:1px solid #d3dfda}summary{cursor:pointer;font-weight:650}a{color:#126451}dt{font-weight:bold}dd{margin-bottom:.6em}@media print{header{position:static}main{width:95%}}</style><header><div><a href="Dashboard_From_Scratch.html">Source walkthrough</a><a href="add_a_graph.html">Add a graph</a><a href="architecture.html">Architecture</a><a href="add_a_page.html">Add a page</a><label>Section <select onchange="location.hash=this.value"><option value="s0">Add a report from another workbook</option><option value="s1">Use your own data</option><option value="s2">Choose a navigation icon</option><option value="s3">Open the report</option></select></label></div></header><main><h1>Add a page</h1><p>Create another report from a workbook and register it with Dash Pages.</p><section id="s0"><h2>Add a report from another workbook</h2>
+<p>This example builds a Regional Review page from <code>data/sample_versions.xlsx</code>. Create <code>pages/regional_review.py</code> with this code:</p>
+<pre><code>import dash
+from core.grid_page import file_grid_page
+
+dash.register_page(__name__, path="/regional-review", name="Regional Review",
+                   nav_icon="analytics")
+
+layout = file_grid_page(
+    __name__, "data/sample_versions.xlsx",
+    measures=("Daily_V0", "Daily_V1", "Daily_V3"),
+    filters=("cobdate", "region", "gbl"),
+    row_groups=("cobdate", "region"),
+    default_values=("Daily_V0", "Daily_V3"),
+)</code></pre>
+</section><section id="s1"><h2>Use your own data</h2><p>Place the workbook in <code>data/</code>, use one header row on the first sheet and include a COB date field. Update the source path and list all numeric measures you want available for aggregation. Other headers become dimensions. For example, add a <code>channel</code> column to the source for grouping or pivoting, and include it in <code>filters</code> to display a dedicated dropdown.</p>
+</section><section id="s2"><h2>Choose a navigation icon</h2><p>Set <code>nav_icon</code> in the page registration. Three additional icons are available: <code>analytics</code> (trend), <code>controls</code> (sliders) and <code>audit</code> (checked document). A page without an icon setting uses analytics.</p>
+</section><section id="s3"><h2>Open the report</h2><p>Restart the app with <code>python app.py</code>. Choose Regional Review in the sidebar, select a COB and click Refresh. The sample starts with Daily V0 and V3 totals per region. Select Daily V1 under Values and refresh to include it.</p></section></main></html>

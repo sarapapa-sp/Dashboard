@@ -1,0 +1,38 @@
+.snapshot-cards,.snapshot-charts {display:grid;gap:16px;margin:18px 0}
+.snapshot-cards {grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.snapshot-charts {grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.snapshot-card,.snapshot-chart {min-width:0;background:#fff;border:1px solid #dbe5dd;border-radius:8px;padding:16px}
+.snapshot-card span {display:block;color:#486252;font-size:13px}
+.snapshot-card strong {display:block;margin-top:5px;font-size:26px;font-variant-numeric:tabular-nums}
+.snapshot-chart h2 {font-size:16px;margin:0 0 8px}
+.page-icon {width:22px;height:22px;object-fit:contain}
+.sidebar-link.active .page-icon {filter:brightness(0) saturate(100%) invert(26%) sepia(31%) saturate(1100%) hue-rotate(95deg)}
+.sidebar-identity {display:flex;align-items:center;gap:10px;margin-bottom:14px;color:white}
+.sidebar-avatar {display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:#d9f3e4;color:#10482b;font-size:18px;font-weight:700;line-height:1}
+.sidebar-user-details {display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.sidebar-user-details strong {font-size:13px}
+.sidebar-user-details span {font-size:11px;color:#d3e8da}
+.snapshot-chart .dash-graph {height:300px;min-width:0}
+.grid-icon-action {width:32px;height:32px;padding:0;border:1px solid #bccfc3;border-radius:5px;background:white;color:#19583a;font:600 20px/1 "Segoe UI Symbol",sans-serif;cursor:pointer}
+.grid-icon-action:hover:enabled {background:#e9f3ec}
+.grid-icon-action:disabled {opacity:.4;cursor:default}
+.snapshot-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.snapshot-pair > section {--card-accent:#23684f;--panel-tint:#f0f6f2;--panel-border:#c7d9ce;min-width:0;padding:16px;background:var(--panel-tint);border:1px solid var(--panel-border);border-radius:10px}
+.snapshot-pair > section:nth-child(2) {--card-accent:#395c83;--panel-tint:#f1f5fa;--panel-border:#c9d6e4}
+.snapshot-pair .section-title {color:var(--card-accent)}
+.snapshot-pair .snapshot-cards {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0}
+.snapshot-pair .snapshot-card {border:1px solid var(--panel-border);border-left:4px solid var(--card-accent);background:#fff;box-shadow:0 2px 4px rgb(22 45 33 / 9%);padding:12px clamp(5px,0.75vw,14px)}
+.snapshot-pair .snapshot-card span {font-weight:600;color:#405047}
+.snapshot-pair .snapshot-card strong {margin-top:6px;font-size:clamp(14px,1.55vw,25px)}
+.snapshot-pair .positive {background:#f4fbf6}
+.snapshot-pair .positive strong {color:#16643d}
+.snapshot-pair .negative {background:#fff1f1}
+.snapshot-pair .negative strong {color:#ae424a}
+@media (max-width:760px) {.snapshot-pair {grid-template-columns:minmax(0,1fr)}}
+
+.snapshot-charts .chart-wide {grid-column:1/-1;border-top:3px solid #23775f}
+.chart-detail {color:#526963;margin:5px 0 12px;font-size:13px}
+
+@media (min-width: 900px) {
+  .snapshot-charts .chart-wide { width: 80%; box-sizing: border-box; justify-self: center; }
+}
